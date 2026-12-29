@@ -1,0 +1,4 @@
+# Zebra KPL printers: matched on the IEEE 1284 ID, since only the KR203's USB
+# product ID (0a5f:00b3) is documented.
+SUBSYSTEM=="usbmisc", KERNEL=="lp[0-9]*", ATTRS{ieee1284_id}=="*KR203*", MODE="0660", GROUP="lp", SYMLINK+="kpl%n"
+SUBSYSTEM=="usbmisc", KERNEL=="lp[0-9]*", ATTRS{ieee1284_id}=="*TTP*", MODE="0660", GROUP="lp", SYMLINK+="kpl%n"

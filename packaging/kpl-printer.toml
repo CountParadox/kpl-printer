@@ -1,0 +1,33 @@
+# /etc/kpl-printer.toml - every setting is optional.
+
+[printer]
+device = "auto"            # auto, /dev/usb/lp0, tcp://host:9100, emulate:/some/dir
+model = "auto"             # auto, kr203, ttp2000, ttp2100 (also 2110/2130), ttp7030, ttp8200
+# width_mm = 72            # printable width; use 54 for 58/60 mm paper
+# media = "roll"           # or "mark" for paper with black marks or gaps
+# page_length_mm = 92      # minimum receipt length, or the mark spacing
+# darkness = 100           # KR203: percent, 5-150.  TTP: level, 1-15
+# speed = 152              # mm/s (TTP 2000 and 8200: a level, 1-19 or 1-17)
+# present_mm = 50          # how much of the receipt to hand out
+# eject = false            # true pushes the whole receipt out
+# allow_partial_cut = false
+# hold_timeout = 600       # seconds to wait for paper before failing a job
+# reprint = 1              # times to reprint a page interrupted by an error
+
+# Any other printer parameter, sent with each job and never saved to flash.
+# [printer.params]
+# 47 = 20                  # wall compensation in mm
+
+# None of these services has a password. Listening on 0.0.0.0 lets anyone on
+# the network print, and the raw port also lets them reconfigure the printer.
+[escpos]
+listen = "127.0.0.1:9100"
+encoding = "auto"          # UTF-8 with code page fallback, or a codec such as cp1252
+
+[raw]
+enabled = true
+listen = "127.0.0.1:9101"
+
+[ipp]
+listen = "127.0.0.1:8631"
+name = "Zebra kiosk printer"

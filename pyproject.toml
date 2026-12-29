@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kpl-printer"
+version = "0.1.0"
+description = "Userspace Linux driver for Zebra KPL kiosk printers (KR203, TTP series)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["pillow>=9.4", "segno>=1.5"]
+
+[project.optional-dependencies]
+test = ["pytest", "zxing-cpp"]
+
+[project.scripts]
+kplprint = "kpl_printer.cli:main"
+
+[tool.setuptools]
+packages = ["kpl_printer"]

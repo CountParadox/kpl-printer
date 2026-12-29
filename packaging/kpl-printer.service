@@ -1,0 +1,16 @@
+[Unit]
+Description=Zebra KPL printer driver
+After=network.target
+
+[Service]
+ExecStart=/opt/kpl-printer/bin/kplprint -c /etc/kpl-printer.toml serve
+DynamicUser=yes
+SupplementaryGroups=lp
+Restart=on-failure
+RestartSec=5
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target
